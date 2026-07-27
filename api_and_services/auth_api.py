@@ -15,7 +15,7 @@ async def signup(user:signup_auth):
     obj = SignUpService(user.username,user.email,user.pw)
     return await obj.Signup()
 
-@router.post("/")
+@router.post("/login")
 async def login(user:login_auth):
     obj = LoginServices(user.email,user.pw)
     return await obj.FindUser()
