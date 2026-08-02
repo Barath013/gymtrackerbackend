@@ -36,4 +36,8 @@ async def edit(new : editex,Auth = Header()):
                                                                               "ex-name":new.newname,"set":new.set,
                                                                                "rep":new.rep,"weight":new.weight}})
     print("success")
-    
+@router.post("/split")
+async def split(sp:exsplit,Auth = Header()):
+    token = await verify_token(Auth.split(' ')[1])
+    db.user.update_one({"_id":ObjectId(token)},{"$set":{"split":{"sun":sp.sun,"mon":sp.mon,"tue":sp.tue,"wed":sp.wed,"thur":sp.thur,"fri":sp.fri,"sat":sp.sat}}})
+    return "success"
