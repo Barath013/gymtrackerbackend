@@ -41,3 +41,8 @@ async def split(sp:exsplit,Auth = Header()):
     token = await verify_token(Auth.split(' ')[1])
     db.user.update_one({"_id":ObjectId(token)},{"$set":{"split":{"sun":sp.sun,"mon":sp.mon,"tue":sp.tue,"wed":sp.wed,"thur":sp.thur,"fri":sp.fri,"sat":sp.sat}}})
     return "success"
+@router.get("/splits")
+async def split(Auth = Header()):
+    token = await verify_token(Auth.split(' ')[1])
+    x = db.user.find_one({"_id":ObjectId(token)},{"_id":0,"split":1})
+    return x['split']
